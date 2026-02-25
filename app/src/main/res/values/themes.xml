@@ -1,5 +1,17 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
 
-    <style name="Theme.MatchAIScreen" parent="android:Theme.Material.Light.NoActionBar" />
+    <style name="Theme.MatchAIScreen" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:statusBarColor">#FDF8FF</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.App.Starting" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">#FDF8FF</item>
+
+        <item name="windowSplashScreenAnimatedIcon">@mipmap/ic_launcher</item>
+
+        <item name="postSplashScreenTheme">@style/Theme.MatchAIScreen</item>
+    </style>
+
 </resources>

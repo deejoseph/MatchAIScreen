@@ -26,6 +26,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import coil.compose.rememberAsyncImagePainter
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 
 // 定义一个简单的数据类来存储玩家信息
 data class PersonData(
@@ -36,7 +37,15 @@ data class PersonData(
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
+        // 1. 初始化启动页（必须在 super.onCreate 之前）
+        val splashScreen = installSplashScreen()
+
         super.onCreate(savedInstanceState)
+
+        // 2. (可选) 让启动页图标多停留一会儿，模拟“数据加载”
+        // 这里可以根据实际逻辑控制停留时间
+        // splashScreen.setKeepOnScreenCondition { false }
+
         setContent {
             MaterialTheme {
                 Surface(modifier = Modifier.fillMaxSize(), color = Color(0xFFFDF8FF)) {
